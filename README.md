@@ -14,13 +14,13 @@ The app is one file, [`src/greeting.js`](src/greeting.js). Nothing is really dep
 
 The workflows:
 
-| Workflow | Runs on | What it does |
-| --- | --- | --- |
-| [Deploy to dev](.github/workflows/deploy-dev.yaml) | A push to `main` or `hotfix/*` | Deploys to `dev`. The first deployment from an origin opens its release in Linear, and the next ones update it. |
-| [Deploy to staging](.github/workflows/deploy-staging.yaml) | Run by hand, on a branch | Deploys to `staging`, and moves the release to the staging stage. |
-| [Roadblock](.github/workflows/roadblock.yaml) | Run by hand, on a branch | Raises a roadblock on the branch's release, which stops it from being promoted, or dismisses one. |
-| [Promote](.github/workflows/promote.yaml) | Run by hand, on a branch | Promotes the branch's release: tags it, completes its Linear release and creates its GitHub release. |
-| [Release](.github/workflows/release.yaml) | A `v*` tag | Publishes the promoted release. |
+| Workflow                                                   | Runs on                        | What it does                                                                                                    |
+| ---------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| [Deploy to dev](.github/workflows/deploy-dev.yaml)         | A push to `main` or `hotfix/*` | Deploys to `dev`. The first deployment from an origin opens its release in Linear, and the next ones update it. |
+| [Deploy to staging](.github/workflows/deploy-staging.yaml) | Run by hand, on a branch       | Deploys to `staging`, and moves the release to the staging stage.                                               |
+| [Roadblock](.github/workflows/roadblock.yaml)              | Run by hand, on a branch       | Raises a roadblock on the branch's release, which stops it from being promoted, or dismisses one.               |
+| [Promote](.github/workflows/promote.yaml)                  | Run by hand, on a branch       | Promotes the branch's release: tags it, completes its Linear release and creates its GitHub release.            |
+| [Release](.github/workflows/release.yaml)                  | A `v*` tag                     | Publishes the promoted release.                                                                                 |
 
 Promote creates the tag with a GitHub App's token. A tag created with the workflow's own `GITHUB_TOKEN` wouldn't start the Release workflow, because GitHub doesn't start workflows for what that token does.
 
